@@ -39,7 +39,7 @@ Production is hosted on Vercel and auto-deploys from `main`.
 
 After that, every push to `main` deploys automatically and every PR gets a preview URL.
 
-> **Blocked?** If you haven't connected Vercel yet, see [AUT-2](https://github.com) for the exact blocker details.
+> **Blocked?** If you haven't connected Vercel yet, see [github.com/sanbok/pulse](https://github.com/sanbok/pulse) for the repo and connect at vercel.com/new.
 
 ## Architecture decisions
 
