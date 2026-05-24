@@ -36,17 +36,22 @@ The team is small (CEO + one engineer). Bias hard toward boring, fast-to-ship, e
 
 **Why:** Free for public repos, zero-config, co-located with the repo, universally known.
 
-### Hosting: Vercel
+### Hosting: GitHub Pages (via Actions)
 
 **Why:**
-- Zero-config for Next.js — automatic preview URLs per PR, production on `main`.
-- Free hobby tier is sufficient until we have real traffic.
-- One GitHub integration click away from CI/CD.
+- Zero external account needed — uses the same GitHub repo and GITHUB_TOKEN already present in CI.
+- `actions/deploy-pages` builds and deploys the Next.js static export on every push to `main`.
+- Free, no billing setup, live URL at `https://sanbok.github.io/pulse/`.
 
-**Blocker:** Requires a Vercel account connected to the `pulse` GitHub repo. See README for the exact step.
+**Trade-offs:**
+- Static export only — no server-side rendering or API routes. Phase 1 will require a separate API host (e.g., Railway or a small VPS) when we add the LLM generation endpoint.
+- No per-PR preview URLs (Vercel feature we skip for now).
+
+**Migration path:** Switch to Vercel or Railway by removing `output: "export"` from `next.config.mjs` and adding a Vercel/Railway project. No app code changes needed.
 
 ## Consequences
 
 - Next.js upgrade path is well-documented and non-disruptive.
-- We are tied to Vercel for zero-friction deploy, but the app runs on any Node.js host; migrating is a single `npm run build && npm start` change.
+- GitHub Pages forces static export for now; Phase 1 will need a separate API host for server-side LLM calls.
+- The app is portable — migrating to Vercel/Railway is a `next.config.mjs` one-liner.
 - Vitest does not have first-class Next.js component testing helpers yet — Phase 1/2 tests may need `@testing-library/react` and a custom setup.
